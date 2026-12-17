@@ -4,6 +4,26 @@ Todas as mudanças relevantes deste pacote são documentadas aqui.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.6.0] - 2026-12-17
+
+### Adicionado
+
+- `Plan.currency` e `PurchaseResult.currency` (opcionais): moeda dos valores (`brl` ou
+  `usd`). Pacotes e compra são cobrados na moeda da conta, e contas em inglês (en-US)
+  compram em dólar.
+
+### Documentação
+
+- Saldo, limiar de recarga automática e limiar de alerta são em **créditos** (1 crédito =
+  1 segmento de SMS), não em reais. `SmsTypeItem.price`/`sale` são referência legada em
+  reais, não o valor cobrado. Compra mínima avulsa: 500 créditos.
+- README com a oferta atual (10 SMS grátis).
+
+### Compatibilidade
+
+- Sem quebra: só dois campos opcionais novos e comentários de tipo. Versão alinhada nos
+  quatro SDKs (Node, Python, Go e PHP em 0.6.0).
+
 ## [0.5.0] - 2026-10-09
 
 ### Alterado
