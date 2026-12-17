@@ -247,7 +247,7 @@ export interface Plan {
   total: number
   popular: boolean
   /** Moeda dos valores do pacote (ISO 4217 minúsculo: `brl` ou `usd`). */
-  currency: string
+  currency?: string
 }
 
 export interface Card {
