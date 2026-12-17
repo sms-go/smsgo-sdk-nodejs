@@ -279,7 +279,7 @@ export interface InvoicesParams {
 }
 
 export interface PurchaseParams {
-  /** Quantidade de créditos (250–1.000.000). Ignorado se `planId` for enviado. */
+  /** Quantidade de créditos (500–1.000.000). Ignorado se `planId` for enviado. */
   quantity?: number
   /** UUID de um pacote (tier). Tem prioridade sobre `quantity`. */
   planId?: string
