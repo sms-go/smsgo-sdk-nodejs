@@ -24,11 +24,11 @@ const cards = await smsgo.billing.cards()
 if (cards[0]) {
   await smsgo.setAutoRecharge({
     enabled: true,
-    threshold: 5, // recarrega quando o saldo ≤ R$ 5
+    threshold: 500, // recarrega quando o saldo ≤ 500 créditos
     planQuantity: 5000, // créditos por recarga
     cardId: cards[0].id,
     alertEnabled: true,
-    alertThreshold: 15, // e-mail de aviso quando o saldo ≤ R$ 15
+    alertThreshold: 1000, // e-mail de aviso quando o saldo ≤ 1000 créditos
   })
   console.log('Recarga automática:', await smsgo.getAutoRecharge())
 }

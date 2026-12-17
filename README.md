@@ -89,7 +89,7 @@ await sandbox.resolveMode() // "test"  (ou `sandbox.mode` após a 1ª chamada)
 ## Saldo e catálogo
 
 ```ts
-const { balance, currency } = await smsgo.getBalance() // { balance: 9.3, currency: 'BRL', company }
+const { balance, currency } = await smsgo.getBalance() // { balance: 1500, currency: 'credits', company } — 1 crédito = 1 segmento de SMS
 const types = await smsgo.getSmsTypes() // [{ id, name, price, sale }] — id vai em smsTypeId
 ```
 
@@ -114,11 +114,11 @@ const invoices = await smsgo.billing.invoices({ page: 1 })
 ```ts
 await smsgo.setAutoRecharge({
   enabled: true,
-  threshold: 5, // recarrega quando o saldo ≤ R$ 5
+  threshold: 500, // recarrega quando o saldo ≤ 500 créditos
   planQuantity: 5000, // créditos por recarga
   cardId: '<uuid>', // obrigatório p/ ligar
   alertEnabled: true,
-  alertThreshold: 15, // e-mail quando o saldo ≤ R$ 15
+  alertThreshold: 1000, // e-mail quando o saldo ≤ 1000 créditos
 })
 const cfg = await smsgo.getAutoRecharge()
 ```
@@ -220,7 +220,7 @@ Em falhas de validação (422), `err.errors` traz o detalhe por campo (`{ field,
 
 **Conta**
 
-- `getBalance()` → `Balance` — saldo em R$ + dados da conta.
+- `getBalance()` → `Balance` — saldo em créditos (1 crédito = 1 segmento de SMS) + dados da conta.
 - `getAutoRecharge()` / `setAutoRecharge(params)` → `AutoRechargeConfig` — recarga automática + alerta.
 - `getWebhook()` / `setWebhook(params)` → `WebhookConfig` — webhook de saída.
 - `mode` / `resolveMode()` → `'live' | 'test'` — modo da chave atual.

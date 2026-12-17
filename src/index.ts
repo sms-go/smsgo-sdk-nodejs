@@ -169,8 +169,9 @@ export interface NumbersParams {
 /* -------------------------------------------------------------------------- */
 
 export interface Balance {
-  /** Saldo disponível em R$. */
+  /** Saldo disponível em créditos (1 crédito = 1 segmento de SMS). */
   balance: number
+  /** Unidade do saldo; sempre `credits`. */
   currency: string
   company: {
     name: string
@@ -190,25 +191,25 @@ export interface SmsTypeItem {
 
 export interface AutoRechargeConfig {
   enabled: boolean
-  /** Limiar de recarga (R$). */
+  /** Limiar de recarga (em créditos). */
   threshold: number
   /** Créditos comprados a cada recarga. */
   planQuantity: number
   cardId: string | null
   alertEnabled: boolean
-  /** Limiar de alerta de saldo (R$). */
+  /** Limiar de alerta de saldo (em créditos). */
   alertThreshold: number
 }
 
 export interface AutoRechargeUpdate {
   enabled?: boolean
-  /** Recarrega quando o saldo for ≤ este valor (R$). */
+  /** Recarrega quando o saldo for ≤ este valor (em créditos). */
   threshold?: number
   /** Créditos comprados a cada recarga. */
   planQuantity?: number
   cardId?: string
   alertEnabled?: boolean
-  /** Envia e-mail quando o saldo for ≤ este valor (R$). */
+  /** Envia e-mail quando o saldo for ≤ este valor (em créditos). */
   alertThreshold?: number
 }
 
@@ -278,7 +279,7 @@ export interface InvoicesParams {
 }
 
 export interface PurchaseParams {
-  /** Quantidade de créditos (250–1.000.000). Ignorado se `planId` for enviado. */
+  /** Quantidade de créditos (500–1.000.000). Ignorado se `planId` for enviado. */
   quantity?: number
   /** UUID de um pacote (tier). Tem prioridade sobre `quantity`. */
   planId?: string
@@ -495,7 +496,7 @@ export class SMSGo {
 
   /* --- Conta -------------------------------------------------------------- */
 
-  /** Saldo monetário (R$) + dados básicos da conta. */
+  /** Saldo em créditos (1 crédito = 1 segmento de SMS) + dados básicos da conta. */
   getBalance(): Promise<Balance> {
     return this.request<Balance>('GET', '/v1/account/balance')
   }
