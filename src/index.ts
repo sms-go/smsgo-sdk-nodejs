@@ -183,9 +183,12 @@ export interface SmsTypeItem {
   /** Valor a enviar em `smsTypeId`/`sms_type_id`. */
   id: number
   name: string
-  /** Preço unitário (R$). */
+  /**
+   * Legado: referência fixa em reais (BRL), igual em todas as contas. Não é o
+   * valor cobrado: cada segmento consome 1 crédito, qualquer que seja o tipo.
+   */
   price: number
-  /** Preço promocional (R$), se houver. */
+  /** Legado: preço promocional de referência em reais (BRL), se houver. */
   sale: number | null
 }
 
@@ -234,13 +237,17 @@ export interface WebhookUpdate {
 export interface Plan {
   id: string
   quantity: number
+  /** Preço por crédito, na moeda da conta (BRL ou USD; veja `currency`). */
   price: number
+  /** Preço promocional por crédito, na moeda da conta (BRL ou USD; veja `currency`); 0 = sem promoção. */
   sale: number
-  /** Preço unitário efetivo (R$). */
+  /** Preço unitário efetivo, na moeda da conta (BRL ou USD; veja `currency`). */
   unit: number
-  /** Total do pacote (R$). */
+  /** Total do pacote, na moeda da conta (BRL ou USD; veja `currency`). */
   total: number
   popular: boolean
+  /** Moeda dos valores do pacote (ISO 4217 minúsculo: `brl` ou `usd`). */
+  currency?: string
 }
 
 export interface Card {
@@ -293,8 +300,13 @@ export interface PurchaseResult {
   /** `succeeded` já creditou o saldo; `processing` confirma via webhook. */
   status: 'succeeded' | 'processing' | string
   invoiceUuid: string
-  /** Valor cobrado (R$). */
+  /** Valor cobrado, na moeda da conta (BRL ou USD; veja `currency`). */
   total: number
+  /**
+   * Moeda da cobrança (ISO 4217 minúsculo: `brl` ou `usd`). Opcional: servidores
+   * anteriores a esse campo não o enviam.
+   */
+  currency?: string
   quantity: number
   paymentIntentId: string
 }

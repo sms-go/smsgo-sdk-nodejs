@@ -90,7 +90,7 @@ await sandbox.resolveMode() // "test"  (ou `sandbox.mode` após a 1ª chamada)
 
 ```ts
 const { balance, currency } = await smsgo.getBalance() // { balance: 1500, currency: 'credits', company } — 1 crédito = 1 segmento de SMS
-const types = await smsgo.getSmsTypes() // [{ id, name, price, sale }] — id vai em smsTypeId
+const types = await smsgo.getSmsTypes() // [{ id, name, price, sale }] — id vai em smsTypeId; price é referência legada em BRL (a cobrança é 1 crédito por segmento)
 ```
 
 ## Comprar créditos (off-session)
@@ -98,7 +98,7 @@ const types = await smsgo.getSmsTypes() // [{ id, name, price, sale }] — id va
 Cobra um **cartão salvo** sem abrir o painel (o cartão é cadastrado no painel via Stripe; a API só cobra um já salvo).
 
 ```ts
-const plans = await smsgo.billing.plans() // pacotes por faixa
+const plans = await smsgo.billing.plans() // pacotes por faixa; preços na moeda da conta (BRL ou USD; veja `currency`)
 const cards = await smsgo.billing.cards() // 4 últimos dígitos
 
 const receipt = await smsgo.billing.purchase({ quantity: 5000 /*, planId, cardId, coupon */ })

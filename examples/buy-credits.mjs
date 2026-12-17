@@ -11,7 +11,7 @@ console.log('Cartões:', await smsgo.billing.cards()) // só os 4 últimos dígi
 try {
   // Cada chamada gera uma cobrança nova — NÃO faça retry cego (veja billing.invoices()).
   const receipt = await smsgo.billing.purchase({ quantity: 5000 })
-  console.log('Compra:', receipt) // { status, invoiceUuid, total, quantity, paymentIntentId }
+  console.log('Compra:', receipt) // { status, invoiceUuid, total, currency, quantity, paymentIntentId } — total na moeda da conta
 } catch (err) {
   if (err instanceof SMSGoError) {
     // card_declined | authentication_required (SCA) | card_required
